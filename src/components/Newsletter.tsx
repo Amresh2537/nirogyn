@@ -56,49 +56,47 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="newsletter-section" id="newsletter">
-      <div className="newsletter-layout reveal">
-        <div className="newsletter-card">
-
-          {/* ── LEFT: Headline + features ── */}
-          <div className="nl-left">
-            <h2 className="nl-headline">
+    <section className="px-5 py-14 sm:px-8 sm:py-16 lg:px-16 lg:py-20" id="newsletter">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="rounded-3xl border border-[rgba(26,60,30,0.12)] bg-white p-6 shadow-[0_16px_40px_rgba(26,60,30,0.08)] sm:p-8 lg:p-10">
+          <div>
+            <h2 className="text-3xl font-black leading-tight tracking-tight text-[var(--forest)] sm:text-[2.35rem]">
               Stay Informed.<br />
-              <em>Stay Healthy.</em>
+              <em className="not-italic text-[var(--sage)]">Stay Healthy.</em>
             </h2>
 
-            <p className="nl-desc">
+            <p className="mt-4 text-sm leading-6 text-[var(--text-muted)] sm:text-base">
               Get expert health tips, new articles, and exclusive offers —
               no spam, unsubscribe anytime.
             </p>
 
-            <ul className="nl-features">
-              <li><span className="nl-dot" />Weekly expert-curated health insights</li>
-              <li><span className="nl-dot" />New articles from our editorial team</li>
-              <li><span className="nl-dot" />Exclusive offers from our wellness brands</li>
-              <li><span className="nl-dot" />No spam · Cancel anytime</li>
+            <ul className="mt-5 space-y-2.5 text-sm text-[var(--forest-mid)] sm:text-[0.95rem]">
+              <li className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--sage)]" />Weekly expert-curated health insights</li>
+              <li className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--sage)]" />New articles from our editorial team</li>
+              <li className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--sage)]" />Exclusive offers from our wellness brands</li>
+              <li className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-[var(--sage)]" />No spam · Cancel anytime</li>
             </ul>
 
-            <div className="nl-badges">
-              <span className="nl-badge">🔬 Science-backed</span>
-              <span className="nl-badge">🇮🇳 Built for India</span>
-              <span className="nl-badge">🔒 100% Free</span>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <span className="rounded-full border border-[rgba(26,60,30,0.16)] bg-[rgba(126,200,90,0.15)] px-3 py-1 text-xs font-semibold text-[var(--forest)]">🔬 Science-backed</span>
+              <span className="rounded-full border border-[rgba(26,60,30,0.16)] bg-[rgba(126,200,90,0.15)] px-3 py-1 text-xs font-semibold text-[var(--forest)]">🇮🇳 Built for India</span>
+              <span className="rounded-full border border-[rgba(26,60,30,0.16)] bg-[rgba(126,200,90,0.15)] px-3 py-1 text-xs font-semibold text-[var(--forest)]">🔒 100% Free</span>
             </div>
 
-            <div className="nl-count" style={{ marginTop: "1.6rem" }}>
-              <span className="nl-count-icon" aria-hidden="true">👥</span>
-              <div className="nl-count-num">
+            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-[rgba(26,60,30,0.12)] bg-[rgba(249,245,238,0.7)] p-3.5 sm:p-4">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[rgba(126,200,90,0.2)]" aria-hidden="true">👥</span>
+              <div className="text-xl font-bold text-[var(--forest)] sm:text-2xl">
                 <span className="count-up" data-target="10000">0</span>+
               </div>
-              <div className="nl-count-label">
+              <div className="text-xs leading-5 text-[var(--text-muted)] sm:text-sm">
                 <strong>Subscribers</strong>
                 already reading Nirogyn
               </div>
             </div>
 
-            <form className="newsletter-form" onSubmit={handleSubmit} noValidate>
+            <form className="mt-6 flex flex-col gap-3 sm:flex-row" onSubmit={handleSubmit} noValidate>
               <input
-                className="newsletter-input"
+                className="h-11 w-full rounded-full border border-[rgba(26,60,30,0.2)] bg-white px-4 text-sm text-[var(--forest)] outline-none transition focus:border-[var(--sage)]"
                 type="email"
                 placeholder="Your email address"
                 value={email}
@@ -106,56 +104,57 @@ export default function Newsletter() {
                 required
                 aria-label="Email address"
               />
-              <button className="newsletter-btn" type="submit">
+              <button className="h-11 rounded-full bg-[var(--forest)] px-5 text-sm font-semibold text-white transition hover:bg-[var(--forest-mid)] disabled:opacity-65" type="submit" disabled={submitting}>
                 {submitting ? "Subscribing…" : "Subscribe for Free →"}
               </button>
             </form>
 
             <p
-              className={`newsletter-success ${submitted ? "show" : ""}`}
+              className={`mt-2 text-sm ${submitted ? "text-emerald-700" : "text-[var(--text-muted)]"}`}
               aria-live="polite"
             >
               {message}
             </p>
 
-            <p className="nl-privacy">
+            <p className="mt-3 text-xs leading-5 text-[var(--text-muted)] sm:text-sm">
               🔒 We respect your privacy. No spam, ever. Unsubscribe with one click.
             </p>
           </div>
         </div>
 
-        {/* ── RIGHT: FAQ ── */}
-        <div className="nl-faq-card">
-          <div className="nl-faq-head">
-            <div className="nl-faq-title">FAQs</div>
-            <a href="/faq" className="nl-faq-link">See all FAQs →</a>
+        <div className="rounded-3xl border border-[rgba(26,60,30,0.12)] bg-white p-5 shadow-[0_16px_40px_rgba(26,60,30,0.08)] sm:p-6 lg:p-7">
+          <div className="mb-4 flex items-center justify-between">
+            <div className="text-lg font-bold text-[var(--forest)]">FAQs</div>
+            <a href="/faq" className="text-sm font-semibold text-[var(--sage)] hover:text-[var(--forest)]">See all FAQs →</a>
           </div>
-          <div className="nl-faq-list">
+          <div className="space-y-2.5">
             {FAQS.map((faq, i) => {
               const isOpen = openFaq === i;
               return (
-                <div className={`nl-faq-item${isOpen ? " open" : ""}`} key={faq.q}>
+                <div className="overflow-hidden rounded-2xl border border-[rgba(26,60,30,0.12)] bg-[rgba(249,245,238,0.7)]" key={faq.q}>
                   <button
-                    className="nl-faq-q"
+                    className="flex w-full items-start justify-between gap-3 px-4 py-3 text-left text-sm font-semibold text-[var(--forest)]"
                     onClick={() => setOpenFaq(isOpen ? null : i)}
                     aria-expanded={isOpen}
                   >
-                    <span className="nl-faq-q-left">
-                      <span className="nl-faq-q-badge" aria-hidden="true">?</span>
+                    <span className="flex items-start gap-2.5">
+                      <span className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-[rgba(126,200,90,0.25)] text-[11px] text-[var(--forest-mid)]" aria-hidden="true">?</span>
                       <span>{faq.q}</span>
                     </span>
-                    <span className="nl-faq-icon">{isOpen ? "−" : "+"}</span>
+                    <span className="text-base text-[var(--forest-mid)]">{isOpen ? "−" : "+"}</span>
                   </button>
-                  <div className="nl-faq-a">
-                    <p>{faq.a}</p>
-                  </div>
+                  {isOpen ? (
+                    <div className="px-4 pb-4">
+                      <p className="text-sm leading-6 text-[var(--text-muted)]">{faq.a}</p>
+                    </div>
+                  ) : null}
                 </div>
               );
             })}
           </div>
 
-          <div className="nl-faq-privacy">
-            <span className="nl-faq-privacy-icon" aria-hidden="true">🛡</span>
+          <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[rgba(26,60,30,0.12)] bg-[rgba(126,200,90,0.12)] p-3 text-sm text-[var(--forest-mid)]">
+            <span aria-hidden="true">🛡</span>
             <p>Your health &amp; privacy are our priority. We&apos;ll never share your information.</p>
           </div>
         </div>

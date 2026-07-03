@@ -83,9 +83,12 @@ export default function WellnessChat() {
 
   return (
     <>
-      {/* ── FLOATING BUTTON ── */}
       <button
-        className={`chat-fab ${open ? "chat-fab--open" : ""}`}
+        className={`fixed bottom-5 right-5 z-[170] inline-flex h-14 w-14 items-center justify-center rounded-2xl border shadow-[0_14px_32px_rgba(16,63,34,0.28)] transition-all duration-300 md:bottom-7 md:right-7 ${
+          open
+            ? "border-[rgba(16,63,34,0.25)] bg-white text-[var(--forest)]"
+            : "border-transparent bg-[var(--forest)] text-white hover:bg-[var(--forest-mid)]"
+        }`}
         onClick={() => setOpen((v) => !v)}
         aria-label="Open wellness chat"
       >
@@ -104,34 +107,43 @@ export default function WellnessChat() {
         )}
       </button>
 
-      {/* ── CHAT PANEL ── */}
-      <div className={`chat-panel ${open ? "chat-panel--open" : ""}`} role="dialog" aria-label="Wellness chatbot">
-        {/* Header */}
-        <div className="chat-header">
-          <div className="chat-header-avatar">
+      {open && (
+        <>
+      <div
+        className="fixed bottom-22 right-4 z-[170] flex h-[min(76vh,620px)] w-[min(94vw,390px)] origin-bottom-right flex-col overflow-hidden rounded-3xl border border-[rgba(16,63,34,0.14)] bg-white shadow-[0_22px_58px_rgba(16,63,34,0.24)] transition-all duration-300 md:bottom-24 md:right-7"
+        role="dialog"
+        aria-label="Wellness chatbot"
+      >
+        <div className="flex items-center gap-3 border-b border-[rgba(16,63,34,0.1)] bg-[linear-gradient(135deg,#113a20,#235f34)] px-4 py-3.5 text-white">
+          <div className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/18 text-base backdrop-blur-sm">
             <span>🌿</span>
           </div>
-          <div className="chat-header-info">
-            <div className="chat-header-name">Niro</div>
-            <div className="chat-header-sub">AI Wellness Guide · Nirogyn</div>
+          <div className="min-w-0 flex-1">
+            <div className="text-sm font-semibold">Niro</div>
+            <div className="truncate text-[11px] text-white/80">AI Wellness Guide · Nirogyn</div>
           </div>
-          <div className="chat-header-status">
-            <span className="chat-status-dot" />
-            Online
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-white/85">
+            <span className="h-2 w-2 rounded-full bg-emerald-300" />
+            <span>Online</span>
           </div>
         </div>
 
-        {/* Messages */}
-        <div className="chat-messages">
+        <div className="flex-1 space-y-3 overflow-y-auto bg-[linear-gradient(180deg,rgba(248,250,247,0.95),rgba(243,247,241,0.95))] px-3.5 py-4">
           {messages.map((msg, i) => (
             <div
               key={i}
-              className={`chat-msg ${msg.role === "user" ? "chat-msg--user" : "chat-msg--bot"}`}
+              className={`flex w-full ${msg.role === "user" ? "justify-end" : "justify-start"}`}
             >
               {msg.role === "assistant" && (
-                <div className="chat-msg-avatar">N</div>
+                <div className="mr-2 mt-1 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[11px] font-semibold text-white">N</div>
               )}
-              <div className="chat-bubble">
+              <div
+                className={`max-w-[83%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 shadow-[0_6px_16px_rgba(16,63,34,0.08)] ${
+                  msg.role === "user"
+                    ? "rounded-br-md bg-[var(--forest)] text-white"
+                    : "rounded-bl-md border border-[rgba(16,63,34,0.1)] bg-white text-[var(--text-dark)]"
+                }`}
+              >
                 {msg.content.split("\n").map((line, li) => (
                   <p key={li} style={{ margin: li === 0 ? 0 : "0.4rem 0 0" }}>
                     {renderContent(line)}
@@ -142,30 +154,37 @@ export default function WellnessChat() {
           ))}
 
           {loading && (
-            <div className="chat-msg chat-msg--bot">
-              <div className="chat-msg-avatar">N</div>
-              <div className="chat-bubble chat-bubble--typing">
-                <span /><span /><span />
+            <div className="flex w-full justify-start">
+              <div className="mr-2 mt-1 inline-flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[var(--forest)] text-[11px] font-semibold text-white">N</div>
+              <div className="flex items-center gap-1 rounded-2xl rounded-bl-md border border-[rgba(16,63,34,0.1)] bg-white px-3 py-2.5 shadow-[0_6px_16px_rgba(16,63,34,0.08)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)] animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)] animate-pulse" style={{ animationDelay: "120ms" }} />
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--sage)] animate-pulse" style={{ animationDelay: "240ms" }} />
               </div>
             </div>
           )}
           <div ref={bottomRef} />
         </div>
 
-        {/* Suggestions (only when first message) */}
         {messages.length === 1 && (
-          <div className="chat-suggestions">
+          <div className="border-t border-[rgba(16,63,34,0.1)] bg-white px-3.5 py-3">
+            <div className="mb-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--text-muted)]">Suggested questions</div>
+            <div className="flex flex-wrap gap-2">
             {SUGGESTIONS.map((s) => (
-              <button key={s} className="chat-suggestion" onClick={() => send(s)}>
+              <button
+                key={s}
+                className="rounded-full border border-[rgba(16,63,34,0.16)] bg-[rgba(126,200,90,0.08)] px-3 py-1.5 text-xs font-medium text-[var(--forest)] transition-colors hover:bg-[rgba(126,200,90,0.16)]"
+                onClick={() => send(s)}
+              >
                 {s}
               </button>
             ))}
+            </div>
           </div>
         )}
 
-        {/* Input */}
         <form
-          className="chat-input-row"
+          className="flex items-center gap-2 border-t border-[rgba(16,63,34,0.1)] bg-white px-3.5 py-3"
           onSubmit={(e) => {
             e.preventDefault();
             send();
@@ -173,7 +192,7 @@ export default function WellnessChat() {
         >
           <input
             ref={inputRef}
-            className="chat-input"
+            className="h-10 flex-1 rounded-full border border-[rgba(16,63,34,0.17)] bg-[rgba(249,245,238,0.64)] px-3.5 text-sm text-[var(--forest)] outline-none transition focus:border-[var(--sage)]"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about nutrition, gut health, sleep…"
@@ -182,7 +201,7 @@ export default function WellnessChat() {
           />
           <button
             type="submit"
-            className="chat-send"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--forest)] text-white transition hover:bg-[var(--forest-mid)] disabled:cursor-not-allowed disabled:opacity-50"
             disabled={loading || !input.trim()}
             aria-label="Send"
           >
@@ -193,14 +212,13 @@ export default function WellnessChat() {
           </button>
         </form>
 
-        <div className="chat-footer-note">
+        <div className="bg-white px-3.5 pb-3 text-center text-[10px] text-[var(--text-muted)]">
           Powered by Nirogyn · Not a substitute for medical advice
         </div>
       </div>
 
-      {/* Backdrop on mobile */}
-      {open && (
-        <div className="chat-backdrop" onClick={() => setOpen(false)} aria-hidden="true" />
+        <div className="fixed inset-0 z-[160] bg-black/28 md:hidden" onClick={() => setOpen(false)} aria-hidden="true" />
+        </>
       )}
     </>
   );

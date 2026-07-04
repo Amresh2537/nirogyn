@@ -75,13 +75,13 @@ export default function Footer() {
 
   return (
     <footer style={{ width: "100%", background: "#000", color: "#fff" }}>
-      <div style={{ padding: isDesktop ? "40px 64px 0" : "40px 24px 24px" }}>
+      <div style={{ padding: isDesktop ? "28px 56px 0" : "40px 24px 24px" }}>
         {isDesktop ? (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", columnGap: 80 }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1.5fr", columnGap: 56 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
               <div>
-                <h2 style={{ fontSize: 56, fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>Stay Informed</h2>
-                <p style={{ margin: "20px 0 0", fontSize: 18, lineHeight: 1.7, color: "rgba(255,255,255,0.55)" }}>
+                <h2 style={{ fontSize: 44, fontWeight: 700, letterSpacing: "-0.02em", margin: 0 }}>Stay Informed</h2>
+                <p style={{ margin: "14px 0 0", fontSize: 16, lineHeight: 1.55, color: "rgba(255,255,255,0.55)" }}>
                   Nourish your MIND with weekly wellbeing tips, news, and product offers.
                 </p>
               </div>
@@ -108,11 +108,11 @@ export default function Footer() {
               </form>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 16, paddingTop: 8 }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 12, paddingTop: 4 }}>
               {FOOTER_GROUPS.map((group) => (
-                <div key={group.key} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+                <div key={group.key} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                   <p style={{ margin: 0, fontSize: 13, textTransform: "uppercase", letterSpacing: "0.15em", color: "rgba(255,255,255,0.92)", fontWeight: 900 }}>{group.title}</p>
-                  <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 14 }}>
+                  <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                     {group.items.map((item) => (
                       <li key={item.label}>
                         <Link href={item.href} style={{ color: "rgba(255,255,255,0.6)", fontSize: 14, textDecoration: "none" }}>
@@ -187,7 +187,7 @@ export default function Footer() {
           </div>
         )}
 
-        <div style={{ marginTop: 40, borderTop: "1px solid rgba(255,255,255,0.10)", paddingTop: 32 }}>
+        <div style={{ marginTop: isDesktop ? 28 : 40, paddingTop: isDesktop ? 22 : 32 }}>
           <div style={{ display: "flex", flexDirection: isDesktop ? "row" : "column", gap: 16, alignItems: isDesktop ? "center" : "flex-start", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
               {[
@@ -209,8 +209,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div style={{ overflow: "hidden", paddingTop: 48 }}>
-            <Link href="/" style={{ display: "block", textAlign: "center", lineHeight: 1, color: "#fff", fontSize: "clamp(5rem, 19vw, 17rem)", fontWeight: 900, letterSpacing: "-0.02em", textDecoration: "none" }}>
+          <div style={{ overflow: "hidden", paddingTop: isDesktop ? 28 : 48 }}>
+            <Link href="/" style={{ display: "block", textAlign: "center", lineHeight: 1, color: "#fff", fontSize: isDesktop ? "clamp(4.25rem, 12vw, 11rem)" : "clamp(5rem, 19vw, 17rem)", fontWeight: 900, letterSpacing: "-0.02em", textDecoration: "none" }}>
               NIROGYN
             </Link>
           </div>

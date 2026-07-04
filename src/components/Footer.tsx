@@ -209,8 +209,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div style={{ overflow: "hidden", paddingTop: isDesktop ? 28 : 48 }}>
-            <Link href="/" style={{ display: "block", textAlign: "center", lineHeight: 1, color: "#fff", fontSize: isDesktop ? "clamp(4.25rem, 12vw, 11rem)" : "clamp(5rem, 19vw, 17rem)", fontWeight: 900, letterSpacing: "-0.02em", textDecoration: "none" }}>
+          <div style={{ overflow: isDesktop ? "hidden" : "visible", paddingTop: isDesktop ? 28 : 48, display: "flex", justifyContent: "center" }}>
+            <Link href="/" style={{ display: "block", width: "max-content", margin: "0 auto", textAlign: "center", lineHeight: 1, color: "#fff", fontSize: isDesktop ? "clamp(4.25rem, 12vw, 11rem)" : "clamp(3.4rem, 16vw, 7.5rem)", fontWeight: 900, letterSpacing: isDesktop ? "-0.02em" : "-0.01em", textDecoration: "none" }}>
               NIROGYN
             </Link>
           </div>

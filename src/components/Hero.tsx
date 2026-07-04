@@ -107,10 +107,10 @@ export default function Hero() {
 
             {/* Heading */}
             <h1 className="mt-5 sm:mt-6 text-white font-black leading-[0.92] tracking-tight">
-              <span className="block text-4xl sm:text-5xl lg:text-[5.5rem]">
+              <span className="block text-4xl sm:text-5xl lg:text-[2.5rem]">
                 Better Health
               </span>
-              <span className="block text-4xl sm:text-5xl lg:text-[5.5rem] text-[#d7efc2] mt-1 sm:mt-2">
+              <span className="block text-4xl sm:text-5xl lg:text-[2.5rem] text-[#d7efc2] mt-1 sm:mt-2">
                 Backed by Science.
               </span>
             </h1>

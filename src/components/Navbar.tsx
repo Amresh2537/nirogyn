@@ -16,7 +16,7 @@ export default function Navbar({ solid = false }: NavbarProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
-  const [isScrolled, setIsScrolled] = useState(false);
+  const [isHeroInView, setIsHeroInView] = useState(true);
   const lastScrollYRef = useRef(0);
 
   useEffect(() => {
@@ -28,16 +28,41 @@ export default function Navbar({ solid = false }: NavbarProps) {
   }, []);
 
   useEffect(() => {
+    if (forceSolid) {
+      setIsHeroInView(false);
+      return;
+    }
+
+    const updateHeroVisibility = () => {
+      const heroSection = document.getElementById("home");
+      if (!heroSection) {
+        setIsHeroInView(window.scrollY <= 20);
+        return;
+      }
+
+      const rect = heroSection.getBoundingClientRect();
+      const navOffset = isMobile ? 0 : 80;
+      const heroVisible = rect.bottom > navOffset && rect.top < window.innerHeight;
+      setIsHeroInView(heroVisible);
+    };
+
+    updateHeroVisibility();
+    window.addEventListener("scroll", updateHeroVisibility, { passive: true });
+    window.addEventListener("resize", updateHeroVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateHeroVisibility);
+      window.removeEventListener("resize", updateHeroVisibility);
+    };
+  }, [forceSolid, pathname, isMobile]);
+
+  useEffect(() => {
     const controlNavbar = () => {
       if (forceSolid) {
-        setIsScrolled(true);
         setIsVisible(true);
         return;
       }
 
       const currentScrollY = window.scrollY;
-      const hasScrolledPastHero = currentScrollY > 20;
-      setIsScrolled(hasScrolledPastHero);
 
       if (isMobile) {
         setIsVisible(true);
@@ -91,12 +116,12 @@ export default function Navbar({ solid = false }: NavbarProps) {
     { label: "KNOW YOUR INGREDIENTS", href: "/ingredients" },
   ];
 
-  const useLightNav = forceSolid || isHovering || isScrolled || isMenuOpen;
+  const useLightNav = forceSolid || isHovering || !isHeroInView || isMenuOpen;
   const bgColor = forceSolid
     ? "bg-white"
     : useLightNav
     ? "bg-white/98"
-    : "bg-black/40";
+    : "bg-transparent";
   const textColor = useLightNav ? "text-[#1a3c1e]" : "text-white";
 
   return (
@@ -105,7 +130,15 @@ export default function Navbar({ solid = false }: NavbarProps) {
         id="mainNav"
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
-        className={`${isMobile ? "relative" : "fixed top-0 left-0 right-0"} z-[200] transition-all duration-[350ms] backdrop-blur-lg ${
+        className={`${
+          isMobile
+            ? forceSolid
+              ? "relative"
+              : "absolute top-0 left-0 right-0"
+            : "fixed top-0 left-0 right-0"
+        } z-[200] transition-all duration-[350ms] ${
+          useLightNav ? "backdrop-blur-lg" : ""
+        } ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
         } ${bgColor}`}
       >
@@ -197,24 +230,16 @@ export default function Navbar({ solid = false }: NavbarProps) {
               </>
             )}
 
-            {isMobile && (
-              <Link
-                href="/ask"
-                className="inline-flex items-center justify-center h-9 rounded-full px-4 text-xs font-bold no-underline whitespace-nowrap text-white bg-[#2d7c38]"
-              >
-                ✦ Ask
-              </Link>
-            )}
           </div>
         </div>
 
         {/* Mobile search row */}
         {isMobile && (
-          <div className="px-4 pb-3">
+          <div className="px-4 pb-3 flex items-center gap-2">
             <form
               action="/blog"
               method="get"
-              className={`relative flex items-center h-10 w-full rounded-full overflow-hidden ${
+              className={`relative flex-1 flex items-center h-10 rounded-full overflow-hidden ${
                 useLightNav ? "border border-black/15 bg-white" : "border border-white/30 bg-white/10"
               }`}
             >
@@ -229,6 +254,12 @@ export default function Navbar({ solid = false }: NavbarProps) {
               />
               <button type="submit" aria-label="Search" className={`absolute right-3 text-lg cursor-pointer ${useLightNav ? "text-[#1a3c1e]/60" : "text-white/70"}`}>⌕</button>
             </form>
+            <Link
+              href="/ask"
+              className="inline-flex items-center justify-center h-10 rounded-full px-4 text-xs font-bold no-underline whitespace-nowrap text-white bg-[#2d7c38]"
+            >
+              ✦ Ask
+            </Link>
           </div>
         )}
       </nav>

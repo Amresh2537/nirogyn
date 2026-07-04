@@ -74,7 +74,7 @@ export default function Hero() {
 
         {/* Dark Overlay 1 */}
         <div
-          className="absolute inset-0 z-[2] pointer-events-none"
+          className="absolute  z-[2] pointer-events-none"
           style={{
             background:
               "linear-gradient(110deg, rgba(10, 28, 16, 0.82) 0%, rgba(10, 28, 16, 0.68) 38%, rgba(10, 28, 16, 0.38) 64%, rgba(10, 28, 16, 0.28) 100%)",

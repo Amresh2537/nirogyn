@@ -105,7 +105,7 @@ export default function Navbar({ solid = false }: NavbarProps) {
         id="mainNav"
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => setIsHovering(false)}
-        className={`fixed top-0 left-0 right-0 z-[200] transition-all duration-[350ms] backdrop-blur-lg ${
+        className={`${isMobile ? "relative" : "fixed top-0 left-0 right-0"} z-[200] transition-all duration-[350ms] backdrop-blur-lg ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-full pointer-events-none"
         } ${bgColor}`}
       >
@@ -256,7 +256,7 @@ export default function Navbar({ solid = false }: NavbarProps) {
         </div>
       )}
 
-      {solid && <div className="h-20 sm:h-24" />}
+      {solid && !isMobile && <div className="h-20 sm:h-24" />}
     </>
   );
 }
